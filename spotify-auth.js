@@ -1,5 +1,5 @@
-// Запусти один раз: node spotify-auth.js
-// Открой ссылку в браузере, авторизуйся — refresh token запишется в .env автоматически
+// Для первой авторизации запусти node spotify-auth.js и открой ссылку в браузере
+// После входа в Spotify скрипт сам сохранит refresh token в .env
 
 require('dotenv').config();
 const http = require('http');
@@ -43,7 +43,7 @@ const server = http.createServer(async (req, res) => {
     try {
         const tokens = await exchangeCode(code);
 
-        // Записываем refresh token в .env
+        // При следующем запуске бот возьмёт refresh token из .env
         let env = fs.readFileSync('.env', 'utf8');
         if (env.includes('SPOTIFY_REFRESH_TOKEN=')) {
             env = env.replace(/SPOTIFY_REFRESH_TOKEN=.*/,  `SPOTIFY_REFRESH_TOKEN=${tokens.refresh_token}`);

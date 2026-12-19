@@ -1,5 +1,5 @@
-// Запусти один раз: node tg-auth.js
-// Авторизуется в Telegram и сохраняет сессию в .env
+// Для первого входа в Telegram запусти node tg-auth.js
+// Скрипт сохранит сессию в .env, чтобы при рестарте бота не вводить код заново
 
 require('dotenv').config();
 const { TelegramClient } = require('telegram');

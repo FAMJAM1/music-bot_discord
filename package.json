@@ -1,26 +1,32 @@
 {
-  "name": "music-bot",
+  "name": "fmmusic",
   "version": "1.0.0",
-  "description": "",
+  "description": "FMmusic - музыка в голосовых каналах Discord",
+  "engines": { "node": ">=22.12.0" },
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "start": "node index.js",
+    "test": "node --test tests/*.test.js"
   },
   "keywords": [],
   "author": "",
-  "license": "ISC",
+  "license": "MIT",
   "dependencies": {
-    "@discord-player/extractor": "^7.2.0",
-    "@discordjs/opus": "^0.10.0",
+    "@discordjs/opus": "^0.11.0",
     "@discordjs/voice": "^0.19.2",
     "canvas": "^3.2.3",
-    "discord-player": "^7.2.0",
-    "discord-player-youtubei": "^2.0.0",
     "discord.js": "^14.26.4",
     "dotenv": "^17.4.2",
     "ffmpeg-static": "^5.3.0",
-    "telegram": "^2.26.22",
-    "youtube-dl-exec": "^3.1.5",
-    "youtubei.js": "^17.0.1"
+    "telegram": "^2.26.22"
+  },
+  "overrides": {
+    "ws": "^8.23.4",
+    "rimraf@3.0.2": {
+      "glob": "^14.0.6"
+    },
+    "@discordjs/node-pre-gyp": {
+      "tar": "^8.1.10"
+    }
   }
 }
